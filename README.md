@@ -4,10 +4,10 @@ Bốn website độc lập, mỗi thư mục có README riêng về cách chạy
 
 | Thư mục | Là gì | Xem thử |
 |---|---|---|
-| [`veduta`](veduta) | Veduta: phòng kinh doanh căn hộ trực tuyến. Khách chọn căn trên toà nhà và xem nhà 360°, chuyên viên giữ chỗ, màn hình lớn, báo cáo tuần cho chủ đầu tư | [Mở](https://claude.ai/artifact/WRvKtSEg9KQCh3wmvKm8hw) |
-| [`web-can-ho`](web-can-ho) | Portfolio phối cảnh của Long team, kèm mô hình 3D Novelis Quy Nhơn và Nexus Tower Việt Trì | |
-| [`vat-nang`](vat-nang) | Căn hộ mẫu Vạt Nắng: kéo mặt trời xem nắng vào từng phòng | |
-| [`vat-nang-360`](vat-nang-360) | Tour 360° của Vạt Nắng | |
+| [`veduta`](veduta) | Veduta: phòng kinh doanh căn hộ trực tuyến. Khách chọn căn trên toà nhà và xem nhà 360°, chuyên viên giữ chỗ, màn hình lớn, báo cáo tuần cho chủ đầu tư | [veduta-vn.pages.dev](https://veduta-vn.pages.dev) |
+| [`web-can-ho`](web-can-ho) | Portfolio phối cảnh của Long team, kèm mô hình 3D Novelis Quy Nhơn và Nexus Tower Việt Trì | [long-team.pages.dev](https://long-team.pages.dev) |
+| [`vat-nang`](vat-nang) | Căn hộ mẫu Vạt Nắng: kéo mặt trời xem nắng vào từng phòng | [vat-nang.pages.dev](https://vat-nang.pages.dev) |
+| [`vat-nang-360`](vat-nang-360) | Tour 360° của Vạt Nắng | [vat-nang-360.pages.dev](https://vat-nang-360.pages.dev) |
 
 ## Chạy Veduta
 
