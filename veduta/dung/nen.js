@@ -1,0 +1,2 @@
+// Nén file 3D thành gói chữ (gzip + base64) vì nhiều nơi lưu trữ không phát file .glb cho người xem: node dung/nen.js
+const fs = require('fs'), z = require('zlib'), T = __dirname + '/../site/tep/'; for (const [tu, den] of [[T + 'toa-nha.glb', 'toa-nha.json']]) { fs.writeFileSync(T + den, JSON.stringify([{ goi: z.gzipSync(fs.readFileSync(tu), { level: 9 }).toString('base64') }])); console.log(den, fs.statSync(T + den).size); }

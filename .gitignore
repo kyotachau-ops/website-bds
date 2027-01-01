@@ -1,0 +1,5 @@
+node_modules/
+__pycache__/
+kho.json
+kho-ma.json
+.DS_Store

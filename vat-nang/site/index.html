@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Vạt Nắng, căn hộ chọn theo giờ nắng</title>
+<meta name="claude:search" content="Website giới thiệu dự án căn hộ với toà nhà 3D. Khu phố quanh nhà dựng từ bản đồ thật TP.HCM. Người xem kéo mặt trời theo giờ để thấy nắng chiếu vào từng phòng, ghé hồ bơi, phòng gym, sân bóng rổ và các tiện ích khác, chọn tầng và căn, bước vào đi xem nhà, so sánh căn, tính trả góp và soạn lịch hẹn. Nền trời đổi màu theo giờ. Dự án mẫu, giá và tình trạng căn là ví dụ.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Kéo mặt trời để xem nắng vào từng phòng lúc mấy giờ, rồi bước vào xem căn hộ 3D.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,300..900&display=swap">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<a class="bo-qua" href="#chon-can">Bỏ qua phần 3D, xem danh sách căn</a>
+<header id="dau">
+  <a class="ten" href="#san"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M3 31V9l12-6v28z" fill="currentColor"/><path d="M15 31 31 15v16z" fill="#f2b632"/></svg>Vạt Nắng<small>Dự án mẫu</small></a>
+  <nav aria-label="Mục chính"><a href="#tien-ich" data-tien>Tiện ích</a><a href="#chon-can">Chọn căn</a><a href="#tra-gop">Trả góp</a></nav>
+  <a class="nut vang nho" href="#hen">Hẹn xem nhà</a>
+</header>
+<main>
+<section id="san" data-che="toa" aria-label="Toà nhà và căn hộ 3D">
+  <canvas id="canh" tabindex="0" aria-label="Mô hình 3D. Kéo để xoay, bấm vào một tầng để chọn căn. Phím mũi tên để xoay."></canvas>
+  <div id="the" hidden><button id="the-vao"><b></b><span></span></button></div>
+  <div id="ghim" hidden></div>
+  <div id="noi" hidden></div>
+  <div class="mo-dau">
+    <h1>Nắng vào nhà mấy giờ?</h1>
+    <p id="mo-ta">Kéo mặt trời để xem.</p>
+    <div class="hang"><button class="nut vang lon" id="vao">Vào xem căn 1801</button><button class="nut kinh" data-tien>Tiện ích</button><button class="nut kinh" id="quanh" aria-pressed="false">Xung quanh</button></div>
+  </div>
+  <div class="trong-nha" hidden>
+    <button class="nut kinh nho" id="ve">Về toà nhà</button>
+    <h2 id="phong-ten"></h2>
+    <p id="phong-nang" aria-live="polite"></p>
+    <div class="hang"><button class="nut vang lon" id="tiep"></button><button class="nut kinh" id="chon-nay">Chọn căn này</button></div>
+  </div>
+  <div id="tang" aria-label="Đổi tầng"><button id="len" aria-label="Lên một tầng">+</button><output id="tang-so"></output><button id="xuong" aria-label="Xuống một tầng">−</button></div>
+  <div class="bang-nang">
+    <div id="phong" role="group" aria-label="Đi tới phòng" hidden></div>
+    <div class="cung">
+      <button id="chay" aria-label="Chạy một ngày"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg></button>
+      <div class="ve-cung"><svg id="cung" aria-hidden="true"></svg><input type="range" id="gio" min="5" max="22" step="0.05" value="8.6" aria-label="Giờ trong ngày"></div>
+      <div class="so"><output id="gio-so">8:36</output><select id="thang" aria-label="Tháng"></select></div>
+    </div>
+  </div>
+  <div id="tai" hidden><div><i></i></div><span>Đang mở cửa căn hộ</span></div>
+</section>
+
+<section id="chon-can">
+  <div class="khung">
+    <h2>Chọn căn theo nắng</h2>
+    <div class="loc">
+      <label for="tang-keo">Tầng <output id="tang-chu"></output><input type="range" id="tang-keo" min="1" max="24" value="18"></label>
+      <label for="tien">Tối đa <output id="tien-chu"></output><input type="range" id="tien" min="6700" max="9000" step="50" value="9000"></label>
+      <button class="cong" id="ne" aria-pressed="false">Né nắng chiều</button>
+      <button class="cong" id="som" aria-pressed="false">Phòng ngủ có nắng sớm</button>
+    </div>
+    <div id="bon"></div>
+    <p class="nho-chu"><i class="o sang"></i> Nắng trước 14 giờ <i class="o gat"></i> Nắng sau 14 giờ, <span id="thang-chu"></span>, khi trời quang. Giá và tình trạng căn là ví dụ.</p>
+  </div>
+</section>
+
+<section id="tra-gop">
+  <div class="khung hai">
+    <div><h2>Trả góp</h2>
+      <p id="tg-can"></p>
+      <label for="von">Tiền có sẵn <output></output><input type="range" id="von" min="20" max="90" step="5" value="40"></label>
+      <label for="lai">Lãi vay mỗi năm <output></output><input type="range" id="lai" min="5" max="14" step="0.5" value="9"></label>
+      <label for="nam">Trả trong <output></output><input type="range" id="nam" min="5" max="30" step="1" value="20"></label>
+    </div>
+    <div class="ket"><strong id="tg-thang"></strong><span>mỗi tháng, gốc và lãi trả đều</span><div class="cot" id="tg-cot"></div><a class="nut dam lon" href="#hen">Hẹn xem căn này</a><p class="nho-chu">Lãi suất giả định, chỉ để ước tính.</p></div>
+  </div>
+</section>
+
+<section id="hen">
+  <div class="khung hai">
+    <div><h2>Hẹn xem nhà</h2><p id="hen-can"></p>
+      <fieldset><legend>Ngày</legend><div class="chip" id="ngay"></div></fieldset>
+      <fieldset><legend>Giờ</legend><div class="chip" id="gio-hen"></div></fieldset>
+    </div>
+    <form id="don" novalidate>
+      <label for="ho-ten">Tên anh chị<input id="ho-ten" autocomplete="name" required></label>
+      <label for="dt">Số điện thoại<input id="dt" type="tel" inputmode="tel" autocomplete="tel" required></label>
+      <p id="loi" role="alert"></p>
+      <button class="nut vang lon">Soạn tin hẹn</button>
+      <div id="tin" hidden><pre id="tin-chu"></pre><div class="hang"><button type="button" class="nut trang" id="chep">Chép tin nhắn</button><a class="nut trang" id="zalo" hidden>Mở Zalo</a></div><p class="nho-chu" id="tin-ghi"></p></div>
+    </form>
+  </div>
+</section>
+</main>
+<footer><div class="khung"><p>Vạt Nắng là dự án mẫu, giá và tình trạng căn là ví dụ.</p><details class="nguon"><summary>Nguồn dữ liệu, ảnh và mẫu 3D</summary><p>Vị trí ở bờ sông Thủ Thiêm là giả định, khoảng cách tính theo đường chim bay. Khu phố dựng từ dữ liệu © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> và Overture Maps (Google Open Buildings, Microsoft). Chiều cao nhà thấp tầng là ước tính, mặt tiền là ảnh nhà phố Việt Nam ghép lại.</p><p id="nguon"></p></details></div></footer>
+<button id="nut-so" class="nut dam" hidden></button>
+<dialog id="so" aria-labelledby="so-ten"><div class="dau-so"><h2 id="so-ten">So sánh</h2><button class="nut kinh nho" id="dong-so">Đóng</button></div><div id="so-bang"></div></dialog>
+<script type="module" src="js/ung-dung.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

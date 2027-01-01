@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Nexus Tower Việt Trì, mô hình 3D</title>
+<meta name="claude:search" content="Mô hình 3D xoay được của Nexus Tower Việt Trì, dựng từ phối cảnh dự án và bản đồ thật.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Kéo thanh so để thấy phối cảnh và mô hình 3D trùng nhau, rồi xoay toà nhà, vào sân vườn, lên vườn mái.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,300..900&display=swap">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="novelis.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body data-che="anh"><script>if(window.name==="trong")document.body.classList.add("trong")</script>
+<canvas id="canh" tabindex="0" role="img" aria-label="Mô hình 3D Nexus Tower Việt Trì. Kéo để xoay, phím mũi tên cũng xoay được."></canvas>
+<img id="goc" src="anh/224.webp" alt="Phối cảnh Nexus Tower ban ngày, nhìn từ phía sân vườn">
+<div id="vach" aria-hidden="true"><i></i></div>
+<input id="so" type="range" min="0" max="100" value="100" step=".5" aria-label="So phối cảnh với mô hình 3D">
+<header><h1>Nexus Tower Việt Trì</h1><button id="ve" class="nut kinh" aria-expanded="false" aria-controls="ghi">Nguồn</button></header>
+<div id="ghi" hidden><p>Mô hình dựng lại từ các phối cảnh trong hồ sơ dự án, không phải bản vẽ kỹ thuật. Kích thước mặt bằng suy từ mặt bằng tầng đã công bố.</p><p>Đường, nhà, sông hồ: © OpenStreetMap contributors (ODbL), Overture Maps, Microsoft, Google. Khu đô thị, công viên quanh toà nhà chưa xây hết, dựng theo phối cảnh. Địa hình: Mapzen Terrain Tiles. Chiều cao phần lớn nhà xung quanh là ước lượng.</p><p>Mặt tiền nhà phố: ảnh trên Pexels, ghép ngẫu nhiên. Cây và vật liệu: Poly Haven. Thư viện: three.js.</p></div>
+<p id="tai" role="status">Đang dựng mô hình</p>
+<div id="duoi">
+  <div id="ten" aria-live="polite">Nhìn từ phía sân vườn</div>
+  <button id="di" class="nut lon">Vào sân vườn</button>
+  <div id="dai" aria-label="Các góc phối cảnh"></div>
+  <label id="gio"><output id="gio-so">15:54</output><input id="gio-keo" type="range" min="5.5" max="20" step=".05" value="15.9" aria-label="Giờ trong ngày"></label>
+</div>
+<script type="module" src="js/nexus-trang.js"></script>
+</body>
+</html>

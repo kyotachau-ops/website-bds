@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Vạt Nắng 360</title>
+<meta name="claude:search" content="Tour 360 độ của dự án căn hộ mẫu Vạt Nắng, kiểu virtual tour hay nhà mẫu online. Người xem nhìn quanh toàn cảnh từ trên cao, bấm vào toà nhà để chọn tầng và căn, rồi bước qua từng phòng của căn 1801, đổi giờ sáng, trưa, chiều, tối. Ảnh phủ kín màn hình, nút vàng. Có thể mở thử một ảnh 360 của mình. Giá và tình trạng căn là ví dụ.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Nhìn quanh từ trên cao, chọn căn rồi bước vào từng phòng.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,300..900&display=swap">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+</head>
+<body data-che="mo">
+<canvas id="canh" tabindex="0" aria-label="Ảnh 360 độ. Kéo để nhìn quanh, phím mũi tên để xoay, cộng trừ để phóng."></canvas>
+<div id="nut" aria-label="Nút trong ảnh"></div>
+<header>
+  <a class="ten" href="#toan-canh" id="logo"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M3 31V9l12-6v28z" fill="currentColor"/><path d="M15 31 31 15v16z" fill="#f2b632"/></svg><span>Vạt Nắng<small>Dự án mẫu</small></span></a>
+  <button class="nut kinh" id="thu-mo">Thử ảnh 360 của bạn</button>
+  <button class="nut kinh tron" id="day" aria-label="Xem toàn màn hình" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <button class="nut trang" id="hen-mo">Hẹn xem nhà</button>
+</header>
+<main>
+  <section id="dau-trang">
+    <h1>Đứng trên cao,<br>chọn căn của bạn</h1>
+    <div class="hang"><button class="nut vang lon" id="chon">Chọn căn</button><button class="nut kinh lon" id="vao-ngay">Vào nhà mẫu</button></div>
+  </section>
+  <section id="the-can" aria-live="polite" hidden>
+    <button class="dong" id="can-dong" aria-label="Đóng bảng chọn căn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    <h2 id="can-ma"></h2><p id="can-gia"></p><p id="can-mo"></p>
+    <label for="tang">Tầng <output id="tang-so"></output></label><input type="range" id="tang" min="1" max="24" step="1">
+    <div id="goc" role="group" aria-label="Hướng căn"></div>
+    <button class="nut vang lon" id="can-vao"></button>
+  </section>
+  <section id="trong" hidden>
+    <h2 id="phong-ten"></h2>
+    <div class="hang"><button class="nut vang lon" id="tiep"></button><button class="nut kinh lon" id="tu-di" aria-pressed="false">Tự đi xem</button></div>
+  </section>
+  <div id="ban-do" hidden><img src="anh/mat-bang.webp" alt="Mặt bằng căn 1801" width="640" height="515"><svg id="ban-svg" viewBox="-0.3 -8.3 12.8 10.3" aria-hidden="true"><path id="non"/></svg><div id="cham"></div></div>
+  <section id="thu" hidden><h2>Ảnh của bạn</h2><div class="hang"><button class="nut vang lon" id="thu-ve">Về Vạt Nắng</button><button class="nut kinh lon" id="thu-khac">Chọn ảnh khác</button></div></section>
+  <div id="gio" role="group" aria-label="Thời điểm trong ngày"></div>
+</main>
+<p id="bao" role="status" hidden></p>
+<input type="file" id="tep-anh" accept="image/jpeg,image/png,image/webp" hidden>
+<dialog id="hen" aria-labelledby="hen-ten"><button class="dong" id="hen-dong" aria-label="Đóng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  <h2 id="hen-ten">Hẹn xem nhà</h2><p id="hen-can"></p>
+  <form id="don" novalidate>
+    <label for="ho-ten">Tên anh chị<input id="ho-ten" autocomplete="name"></label>
+    <label for="dt">Số điện thoại<input id="dt" type="tel" inputmode="tel" autocomplete="tel"></label>
+    <label for="ngay">Ngày muốn xem<input id="ngay" type="date"></label>
+    <p id="loi" role="alert"></p><button class="nut vang lon">Soạn tin hẹn</button>
+  </form>
+  <div id="tin" hidden><pre id="tin-chu"></pre><div class="hang"><button class="nut dam" id="chep">Chép tin nhắn</button><a class="nut vien" id="zalo" hidden>Mở Zalo</a></div></div>
+  <details><summary>Về bản mẫu này</summary><p>Vạt Nắng là dự án mẫu. Vị trí, giá và tình trạng căn là ví dụ, khoảng cách tính theo đường chim bay. Chỉ căn 1801 có ảnh 360, các căn khác cùng mặt bằng nhưng khác hướng nhìn. Khu phố dựng từ dữ liệu © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, Overture Maps (Google Open Buildings, Microsoft) và địa hình Mapzen. Mặt tiền nhà phố từ ảnh Pexels. Nội thất, cây và vật liệu của <a href="https://polyhaven.com">Poly Haven</a> (CC0). <span id="nguon"></span></p></details>
+</dialog>
+<script type="module" src="js/app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

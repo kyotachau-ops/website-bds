@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Long team, phối cảnh kiến trúc</title>
+<meta name="claude:search" content="Portfolio phối cảnh kiến trúc của Long team. Màn đầu là một ngày: kéo mặt trời từ bình minh tới đêm để đi qua các công trình, máy quay trôi trong từng ảnh và mặt nước chuyển động. Người xem mở từng dự án, xem nội thất, virtual staging, ảnh lẻ, bộ nhận diện thương hiệu và mở mô hình 3D của Nexus Tower Việt Trì và Novelis Quy Nhơn.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Kéo mặt trời để đi qua các công trình của Long team trong một ngày.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,300..900&display=swap">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="trang.css">
+</head>
+<body>
+<a class="bo-qua" href="#du-an">Bỏ qua phần mở đầu, xem dự án</a>
+<header id="dau"><a class="ten" href="#mo">Long team</a><nav aria-label="Mục chính"><a href="#du-an">Dự án</a><a href="#mo-3d">Mô hình 3D</a><a href="#hinh">Nội thất</a><a href="#video" data-video hidden>Video</a><a href="#thuong-hieu">Thương hiệu</a></nav></header>
+<main>
+<section id="mo" aria-label="Một ngày qua các công trình">
+  <canvas id="san-dau" role="img" aria-label="Phối cảnh công trình, máy quay đang di chuyển"></canvas>
+  <div class="duoi">
+    <div class="hien" aria-live="off"><h1 id="h-ten"></h1><span id="h-anh"></span></div>
+    <button class="nut lon" id="h-vao"></button>
+    <div class="cung"><button id="chay" aria-label="Dừng"></button><div class="ve"><svg id="cung" aria-hidden="true"></svg><input type="range" id="gio" min="5.4" max="22.2" step="0.05" value="5.6" aria-label="Kéo mặt trời theo giờ"></div><output id="gio-so" for="gio"></output></div>
+  </div>
+</section>
+<section id="du-an"><h2>Dự án</h2><div id="dai" class="luoi"></div></section>
+<section id="mo-3d"><h2>Mô hình 3D</h2><div class="mh">
+  <div data-so data-nv="nexus" style="--x:31%;animation-delay:0s"><img src="tep/nx-3d.webp" alt="Mô hình 3D Nexus Tower và khu đô thị quanh toà nhà" loading="lazy" decoding="async"><img class="tren" src="vua/224.webp" alt="Phối cảnh gốc cùng góc nhìn" loading="lazy" decoding="async"><i aria-hidden="true"></i><p><span><b>Nexus Tower Việt Trì</b><span>Phối cảnh và mô hình, cùng một góc</span></span><button class="nut lon" aria-label="Mở mô hình Nexus Tower Việt Trì">Mở mô hình</button></p></div>
+  <div data-so data-nv="novelis" style="--x:64%;animation-delay:-4s"><img src="tep/nv-3d.webp" alt="Mô hình 3D Novelis và vịnh Quy Nhơn" loading="lazy" decoding="async"><img class="tren" src="vua/39.webp" alt="Phối cảnh gốc cùng góc nhìn" loading="lazy" decoding="async"><i aria-hidden="true"></i><p><span><b>Novelis Quy Nhơn</b><span>Phối cảnh và mô hình, cùng một góc</span></span><button class="nut lon" aria-label="Mở mô hình Novelis Quy Nhơn">Mở mô hình</button></p></div>
+</div></section>
+<section id="hinh"><h2>Nội thất và ảnh lẻ</h2><div id="ba" class="luoi"></div></section>
+<section id="video" data-video hidden><h2>Video</h2><div class="ngang"><button class="mui" data-l="-1" aria-label="Video trước">‹</button><div id="phim" tabindex="0" aria-label="Danh sách video"></div><button class="mui" data-l="1" aria-label="Video sau">›</button></div></section>
+<section id="thuong-hieu"><h2>Thương hiệu</h2><div id="th" class="luoi"></div></section>
+</main>
+<footer><b>Long team</b><div id="lien-he" hidden></div></footer>
+<dialog id="xem" aria-labelledby="x-ten"><canvas id="san-xem" role="img"></canvas>
+  <div class="x-dau"><button class="nut kinh" id="x-3d" data-nv hidden>Mô hình 3D</button><button class="nut kinh" id="x-vua" aria-pressed="false">Xem trọn ảnh</button><button class="nut kinh" id="x-dong">Đóng</button></div>
+  <div class="x-duoi"><div class="x-chu"><h2 id="x-ten"></h2><p id="x-anh" aria-live="polite"></p><details id="x-ke"><summary>Về dự án</summary><p></p></details></div><button class="nut lon" id="x-tiep"></button><div id="x-dai" role="group" aria-label="Các ảnh"></div></div>
+</dialog>
+<dialog id="ch" aria-label="Mô hình 3D"><button class="nut kinh" id="ch-dong">Đóng</button></dialog>
+<script type="module" src="js/trang.js"></script>
+</body>
+</html>
