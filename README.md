@@ -17,6 +17,14 @@ cd veduta && KHOA_SALE=mot-chuoi-bi-mat node may-chu.js
 
 Mở `http://localhost:8080`. Veduta dùng chung một số file của `vat-nang` và `vat-nang-360`, nên giữ các thư mục cạnh nhau; muốn tách riêng thì chạy `node dong-goi.js <thư mục ra>`. Ba website còn lại là web tĩnh, mở bằng máy chủ tĩnh bất kỳ trong thư mục `site/`.
 
+## Đưa lên mạng
+
+```bash
+CLOUDFLARE_API_TOKEN=... python3 dua-len-mang.py veduta-vn long-team vat-nang vat-nang-360
+```
+
+Chỉ tải phần đã thay đổi. Thêm `--thu` để đưa lên địa chỉ thử trước.
+
 ## Quyền sử dụng
 
 Ảnh trong `web-can-ho` là tài sản của Long team và các chủ đầu tư. Dự án Altana và Vạt Nắng là mẫu minh hoạ, không phải chào bán. Nguồn ảnh, nhạc, mô hình và bản đồ ghi trong README từng thư mục và cuối mỗi trang, phải giữ khi dùng lại.

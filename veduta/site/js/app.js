@@ -1,5 +1,5 @@
 // Trang giới thiệu và chuyển màn hình theo địa chỉ: #khach, #sale, #manhinh, #ghep, #trinhdien.
-import { kho, khoThu, nhanMa } from './kho.js';
+import { kho, khoThu, nhanMa, canPhong, api_ } from './kho.js';
 import { h, veNha } from './chung.js';
 import { dungTep } from './tep.js';
 import { nhacNoi, trangThai } from './nhac.js';
@@ -64,6 +64,6 @@ const nguoiBan = () => kho.lay('danhthiep'), so = d => String(d || '').replace(/
 function veNguoiBan() { const d = nguoiBan(), o = $('goi-cho'); o.hidden = !(d?.ten && so(d.dt).length > 8); if (!o.hidden) o.replaceChildren(h('b', String(d.ten)), h('a.so', { href: 'tel:' + so(d.dt) }, String(d.dt)), zalo(d.dt)); } veNguoiBan(); kho.nghe(k => k === 'danhthiep' && veNguoiBan());
 document.querySelectorAll('[data-goi]').forEach(x => x.addEventListener('click', () => { for (let i = 0; i < 4; i++) $('lh-v' + i).checked = i === +x.dataset.goi; setTimeout(() => $('lh-ten').focus({ preventScroll: true }), 900); }));
 $('lh').onsubmit = e => { e.preventDefault(); const f = new FormData(e.target), t = String(f.get('ten') || '').trim(), o = $('lh-kq'), d = nguoiBan(); if (!t) { o.textContent = en ? 'Please add your name.' : 'Anh chị cho em xin tên.'; e.target.ten.focus(); return; } const v = f.getAll('viec').filter(x => x !== 'cần tư vấn'), tin = `Chào Veduta, tôi là ${t}. Tôi muốn nhận báo giá ${v.length ? 'gói ' + v.join(', ') : 'và tư vấn chọn gói'} cho dự án ${String(f.get('da') || '').trim() || '(tôi sẽ gửi tên sau)'}.`; o.replaceChildren(h('p', o.dataset.noi = d?.ten ? (en ? `Copy this and send it to ${d.ten}.` : `Chép lời nhắn rồi gửi cho ${d.ten}, số ${d.dt}.`) : (en ? 'Copy this message and send it to us.' : 'Chép lời nhắn rồi gửi cho người giới thiệu Veduta với anh chị.')), h('p.link', tin), h('div.hang', h('button.nut.dam.lon', { type: 'button', onclick: async ev => { try { await navigator.clipboard.writeText(tin); ev.target.textContent = en ? 'Copied' : 'Đã chép'; } catch { getSelection().selectAllChildren(o.querySelector('.link')); } } }, en ? 'Copy message' : 'Chép lời nhắn'), d?.ten && so(d.dt).length > 8 && zalo(d.dt))); };
-kho.nghe((k, v, tu) => { if (k === 'tep' && tu === 'xa' && !self.claude) fetch('api/tep').then(r => r.ok ? r.arrayBuffer() : null).then(b => dungTep(b, false)).catch(() => { }); });
+kho.nghe((k, v, tu) => { if (k === 'tep' && tu === 'xa' && !self.claude) fetch(api_('tep')).then(r => r.ok ? r.arrayBuffer() : null).then(b => dungTep(b, false)).catch(() => { }); });
 window.__nhac = trangThai;
-addEventListener('hashchange', () => nhanMa() ? location.reload() : theo()); theo();
+addEventListener('hashchange', () => nhanMa() || canPhong() ? location.reload() : theo()); theo();

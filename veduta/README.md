@@ -21,6 +21,12 @@ KHOA_SALE=mot-chuoi-bi-mat CONG=8080 node may-chu.js
 
 Chỉ cần Node 18 trở lên, không cài thêm gói. `KHOA_SALE` là mã của trưởng phòng. Bắt buộc đặt `KHOA_SALE` và chạy sau HTTPS khi đưa lên mạng. Thêm `KHOA_CDT=mot-ma-khac` để chủ đầu tư xem báo cáo tuần: mã này chỉ đọc số tổng hợp, có tên chuyên viên và kết quả từng người, không thấy tên, số điện thoại hay link riêng của khách. Báo cáo chỉ tính khách đã bấm Đồng ý. Dữ liệu nằm ở `kho.json` (đổi bằng `LUU`).
 
+### Bản trên mạng
+
+`veduta-vn.pages.dev` chạy trên Cloudflare, các máy nối với nhau theo **phòng**. Ai mở `/#sale` lần đầu là có một phòng riêng và là trưởng phòng; mã phòng nằm ở `?p=` nên link gửi khách, màn hình lớn, chuyên viên đều vào đúng phòng đó. Mã quản lý chỉ nằm trong trình duyệt đã mở phòng: muốn dùng trên máy khác thì vào Cài đặt, bấm "Chép link quản lý". Mất mã là mất phòng. Phòng bỏ trống 30 ngày thì tự xoá cả dữ liệu. File 3D gửi lên tối đa 25 MB.
+
+Quyền đọc, ghi nằm ở `loi-kho.mjs`, dùng chung cho `may-chu.js` và `cloudflare/phong.js`. Đưa lên mạng: `python3 ../dua-len-mang.py veduta-vn` (thêm `--thu` để đưa lên địa chỉ thử), rồi `node kiem-tra-mang.js <địa chỉ>`.
+
 Giao cho nơi khác: `node dong-goi.js ../veduta-ban-giao` rồi chép cả thư mục.
 
 ## Đội bán và giữ chỗ

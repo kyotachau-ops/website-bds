@@ -4,7 +4,7 @@ import { taoToa } from './mat-tien.js';
 import { taoNha, TEN_PHONG } from './nha.js';
 import { giam } from './song.js';
 import { khoaSale } from './kho.js';
-import { linkTrang } from './sale.js';
+import { linkBaoCao } from './sale.js';
 import { layThat, layViDu, tinh, phut, tenNgay, banChu } from './so-bao-cao.js';
 export function moBaoCao(goc, kho) {
   const c1 = h('div.canh-khung'), c2 = h('canvas.canh.mo-dan', { 'aria-label': 'Bên trong căn hộ' }), nut = h('div', { hidden: true }), loi = h('section.loi-bc', { 'aria-live': 'polite' }), buoc = h('div.buoc', { role: 'group', 'aria-label': 'Các phần của báo cáo' }), chu = h('div.hang.viec-bc'), nguon = h('div.nguon-bc', { role: 'group', 'aria-label': 'Nguồn số liệu' }), dung1 = h('button.nut.kinh', { onclick: () => chay ? dung() : tiep() });
@@ -37,7 +37,7 @@ export function moBaoCao(goc, kho) {
   }
   const doiNguon = v => { if (v === viDu) return; viDu = v; tinhLai(true); };
   function hop(tieu, ...con) { dung(); const d = h('dialog.bang-so', h('button.dong', { 'aria-label': 'Đóng', onclick: () => d.close() }, bieu('dong')), h('h2', tieu), ...con); d.onclose = () => d.remove(); goc.append(d); d.showModal(); return d; }
-  async function chep(n) { const t = banChu(s, DU_AN.ten, viDu, linkTrang() + '#baocao'); try { await navigator.clipboard.writeText(t); n.textContent = 'Đã chép, dán vào Zalo'; setTimeout(() => n.textContent = 'Gửi báo cáo tuần', 2600); } catch { hop('Chép báo cáo này', h('p.link', t)); } }
+  async function chep(n) { const t = banChu(s, DU_AN.ten, viDu, linkBaoCao(kho)); try { await navigator.clipboard.writeText(t); n.textContent = 'Đã chép, dán vào Zalo'; setTimeout(() => n.textContent = 'Gửi báo cáo tuần', 2600); } catch { hop('Chép báo cáo này', h('p.link', t)); } }
   const bangHtml = (dau, ds) => h('table', h('thead', h('tr', dau.map(x => h('th', x)))), h('tbody', ds.map(r => h('tr', r.map(x => h('td', x))))));
   const bangSo = () => hop(viDu ? 'Bảng số (ví dụ)' : 'Bảng số', h('p', `Từ ${tenNgay(s.dau).day} tới ${tenNgay(s.nay).day}. Chỉ tính khách đã đồng ý, không hiện tên hay số điện thoại.`), bangHtml(['Ngày', 'Khách ghé'], s.ghe.map(x => [tenNgay(x.ngay).day, x.n])), bangHtml(['Căn', 'Khách', 'Thời gian ngắm'], s.can.map(([m, x]) => [m, x.n, phut(x.giay)])), bangHtml(['Phòng', 'Khách', 'Thời gian ở lại'], s.phong.map(([p, x]) => [TEN_PHONG[p], x.n, phut(x.giay)])), s.doi.length > 0 && bangHtml(['Chuyên viên', 'Giữ', 'Chốt', 'Hết giờ'], s.doi.map(p => [p.ten, p.giu, p.chot, p.het])));
   function nhapMa() { const o = h('input', { type: 'password', autocomplete: 'off' }); hop('Mã xem báo cáo', h('form', { onsubmit: e => { e.preventDefault(); if (!o.value.trim()) return o.focus(); khoaSale.v = o.value.trim(); location.reload(); } }, h('label', 'Mã do quản lý dự án gửi', o), h('button.nut.dam.lon', 'Mở báo cáo'))); }
